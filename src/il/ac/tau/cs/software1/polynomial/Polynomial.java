@@ -127,8 +127,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		int deg = this.getDegree();
+		if (deg == 0) {
+			return new Polynomial();
+		}
+		double[] deriv = new double[deg];
+		for (int i = 1; i <= deg; i++) {
+			deriv[i - 1] = i * this.getCoefficient(i);
+		}
+		return new Polynomial(deriv);
 	}
 
 	/*
